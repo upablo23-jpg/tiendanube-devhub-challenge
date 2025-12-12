@@ -1,0 +1,329 @@
+.home {
+  display: flex;
+  flex-direction: column;
+  gap: 4rem;
+}
+
+/* Hero Section */
+.hero {
+  position: relative;
+  text-align: center;
+  padding: 4rem 2rem;
+  overflow: hidden;
+}
+
+.hero-glow {
+  position: absolute;
+  top: -50%;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 800px;
+  height: 600px;
+  background: radial-gradient(ellipse, rgba(44, 110, 203, 0.25) 0%, transparent 70%);
+  pointer-events: none;
+  z-index: 0;
+}
+
+.hero-content {
+  position: relative;
+  z-index: 1;
+  max-width: 700px;
+  margin: 0 auto;
+}
+
+.hero-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  background: rgba(44, 110, 203, 0.15);
+  border: 1px solid rgba(44, 110, 203, 0.3);
+  color: #4A90E2;
+  padding: 0.5rem 1rem;
+  border-radius: 9999px;
+  font-size: 0.875rem;
+  font-weight: 500;
+  margin-bottom: 1.5rem;
+}
+
+.hero-title {
+  font-size: clamp(2.5rem, 5vw, 3.5rem);
+  font-weight: 700;
+  line-height: 1.1;
+  margin-bottom: 1.5rem;
+  color: #F1F5F9;
+}
+
+.gradient-text {
+  background: linear-gradient(135deg, #2C6ECB 0%, #1976D2 50%, #2196F3 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.hero-subtitle {
+  font-size: 1.25rem;
+  color: #94A3B8;
+  line-height: 1.6;
+  max-width: 550px;
+  margin: 0 auto;
+}
+
+/* Jobs to be Done Cards */
+.jobs-section {
+  padding: 0 2rem;
+}
+
+.jobs-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  gap: 1.5rem;
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+.job-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+  padding: 2rem;
+  background: #0F1D32;
+  border: 1px solid rgba(44, 110, 203, 0.15);
+  border-radius: 16px;
+  text-align: left;
+  cursor: pointer;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  overflow: hidden;
+}
+
+.job-card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 16px;
+  padding: 1px;
+  background: linear-gradient(135deg, transparent 0%, transparent 100%);
+  -webkit-mask: 
+    linear-gradient(#fff 0 0) content-box, 
+    linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  transition: background 0.3s;
+}
+
+.job-card:hover {
+  transform: translateY(-4px);
+  background: #142640;
+  box-shadow: 0 20px 40px -20px rgba(44, 110, 203, 0.3);
+}
+
+.job-card-app:hover::before {
+  background: linear-gradient(135deg, #2C6ECB 0%, #4A90E2 100%);
+}
+
+.job-card-theme:hover::before {
+  background: linear-gradient(135deg, #10B981 0%, #34D399 100%);
+}
+
+.job-card-icon {
+  width: 56px;
+  height: 56px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 12px;
+  font-size: 1.5rem;
+}
+
+.job-card-app .job-card-icon {
+  background: linear-gradient(135deg, rgba(44, 110, 203, 0.2) 0%, rgba(74, 144, 226, 0.2) 100%);
+  color: #4A90E2;
+}
+
+.job-card-theme .job-card-icon {
+  background: linear-gradient(135deg, rgba(16, 185, 129, 0.2) 0%, rgba(52, 211, 153, 0.2) 100%);
+  color: #34D399;
+}
+
+.job-card-content {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.job-card-title {
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: #F1F5F9;
+  margin: 0;
+}
+
+.job-card-desc {
+  font-size: 0.9375rem;
+  color: #94A3B8;
+  line-height: 1.5;
+  margin: 0;
+}
+
+.job-card-features {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: auto;
+}
+
+.feature-tag {
+  background: rgba(44, 110, 203, 0.1);
+  border: 1px solid rgba(44, 110, 203, 0.2);
+  color: #94A3B8;
+  padding: 0.25rem 0.75rem;
+  border-radius: 6px;
+  font-size: 0.75rem;
+  font-weight: 500;
+}
+
+.job-card-arrow {
+  position: absolute;
+  bottom: 2rem;
+  right: 2rem;
+  font-size: 1.5rem;
+  color: #4A90E2;
+  opacity: 0;
+  transform: translateX(-10px);
+  transition: all 0.3s;
+}
+
+.job-card:hover .job-card-arrow {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+/* Disabled Job Card State */
+.job-card-disabled {
+  cursor: default;
+  opacity: 0.5;
+  filter: grayscale(40%);
+}
+
+.job-card-disabled:hover {
+  transform: translateY(-4px);
+  background: #142640;
+  box-shadow: 0 20px 40px -20px rgba(100, 100, 100, 0.2);
+}
+
+.job-card-disabled.job-card-theme:hover::before {
+  background: linear-gradient(135deg, rgba(100, 100, 100, 0.3) 0%, rgba(150, 150, 150, 0.3) 100%);
+}
+
+.job-card-badge {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.875rem;
+  font-weight: 700;
+  color: #F1F5F9;
+  background: rgba(15, 29, 50, 0.85);
+  border-radius: 16px;
+  opacity: 0;
+  transition: all 0.3s;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.job-card-disabled:hover .job-card-badge {
+  opacity: 1;
+}
+
+/* Quick Links */
+.quick-links {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  padding: 2rem;
+  background: #0F1D32;
+  border-radius: 16px;
+  border: 1px solid rgba(44, 110, 203, 0.15);
+}
+
+.section-title {
+  font-size: 1.125rem;
+  font-weight: 600;
+  color: #F1F5F9;
+  margin: 0;
+}
+
+.links-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 1rem;
+}
+
+.link-card {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 1rem 1.25rem;
+  background: #1A2D4A;
+  border: 1px solid rgba(44, 110, 203, 0.15);
+  border-radius: 12px;
+  text-decoration: none;
+  transition: all 0.2s;
+  color: #4A90E2;
+}
+
+.link-card:hover {
+  background: rgba(44, 110, 203, 0.15);
+  border-color: #2C6ECB;
+}
+
+.link-card.disabled {
+  position: relative;
+  opacity: 0.5;
+  cursor: default;
+  overflow: hidden;
+}
+
+.link-card.disabled:hover {
+  opacity: 0.6;
+  background: #1A2D4A;
+  border-color: rgba(44, 110, 203, 0.15);
+}
+
+.link-badge {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.6875rem;
+  font-weight: 700;
+  color: #F1F5F9;
+  background: rgba(15, 29, 50, 0.9);
+  border-radius: 12px;
+  opacity: 0;
+  transition: opacity 0.2s;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.link-card.disabled:hover .link-badge {
+  opacity: 1;
+}
+
+.link-card div {
+  display: flex;
+  flex-direction: column;
+  gap: 0.125rem;
+}
+
+.link-title {
+  font-weight: 500;
+  color: #F1F5F9;
+}
+
+.link-desc {
+  font-size: 0.75rem;
+  color: #94A3B8;
+}
